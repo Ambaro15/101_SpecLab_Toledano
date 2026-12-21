@@ -1,0 +1,21 @@
+# Credenciales
+.env
+.streamlit/secrets.toml
+
+# Indice vectorial (se reconstruye con python -m rag.ingest)
+chroma_db/
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+.venv312/
+venv/
+.claude/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# Sistema
+.DS_Store
+Thumbs.db

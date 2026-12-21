@@ -1,0 +1,30 @@
+# Requiere Python 3.11 - 3.13 (chromadb depende de onnxruntime, que todavia no
+# publica ruedas para Python 3.14 ni 3.15). Verificado con Python 3.12.
+
+streamlit>=1.68,<2
+langchain>=1.5,<2
+langchain-core>=1.9,<2
+langchain-text-splitters>=1.2,<2
+langchain-chroma>=1.2,<2
+langchain-community>=0.4,<1
+unstructured[md]>=0.27,<1
+chromadb>=1.5,<2
+pydantic>=2.11,<3
+python-dotenv>=1.0
+
+# Streamlit Community Cloud trae un sqlite3 anterior al 3.35 que exige Chroma.
+# Solo hay ruedas para Linux, asi que en Windows o macOS pip lo ignora y se usa
+# el sqlite3 del sistema (ver el apano al principio de app.py).
+pysqlite3-binary>=0.5.4; sys_platform == "linux"
+
+# --- Proveedor por defecto: Google Gemini (AI Studio, clave gratuita)
+langchain-google-genai>=3.0,<4
+google-genai>=1.0            # solo para `python -m tools.list_models`
+
+# --- Proveedor alternativo. Descomentar si LLM_PROVIDER=openai
+# langchain-openai>=1.8,<2
+
+# --- Embeddings locales sin coste. Descomentar si EMBEDDINGS_PROVIDER=huggingface
+# Atencion: arrastra torch (~2 GB); evitarlo en Streamlit Community Cloud.
+# langchain-huggingface>=1.0
+# sentence-transformers>=3.0
