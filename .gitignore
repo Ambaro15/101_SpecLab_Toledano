@@ -2,8 +2,9 @@
 .env
 .streamlit/secrets.toml
 
-# Indice vectorial (se reconstruye con python -m rag.ingest)
-chroma_db/
+# El indice vectorial SI se versiona: la aplicacion desplegada debe nacer
+# funcionando, porque el disco de Streamlit Community Cloud es efimero y la app
+# se duerme a las 12 h. Para reconstruirlo: python -m rag.ingest --reset
 
 # Python
 __pycache__/

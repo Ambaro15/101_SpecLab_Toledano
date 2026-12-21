@@ -52,8 +52,11 @@ LLM_MODEL = os.getenv("LLM_MODEL") or _LLM_POR_DEFECTO.get(LLM_PROVIDER, "")
 LLM_TEMPERATURE = float(os.getenv("LLM_TEMPERATURE", "0.2"))
 
 # Modelos que ofrece el selector de la interfaz. El configurado va primero.
+# Ids verificados contra la API con `python -m tools.list_models`. Los alias
+# 'gemini-flash-latest' y 'gemini-pro-latest' NO existen para esta clave, asi que
+# no se ofrecen: el selector solo debe listar modelos que respondan.
 _CATALOGO = {
-    "google": ["gemini-flash-latest", "gemini-3.8-flash", "gemini-pro-latest"],
+    "google": ["gemini-3.8-flash", "gemini-3.7-flash", "gemini-2.5-pro"],
     "openai": ["gpt-4o-mini", "gpt-4o"],
 }
 MODELOS = [LLM_MODEL] + [

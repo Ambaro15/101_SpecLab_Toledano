@@ -251,10 +251,13 @@ corpus, hay que reindexar.
    EMBEDDINGS_MODEL = "gemini-embedding-2"
    ```
 
-4. El almacenamiento del contenedor es efimero y la aplicacion se duerme a las
-   12 horas de inactividad: tras cada reinicio hay que pulsar **Indexar** en la
-   barra lateral, o bien versionar el directorio `chroma_db/` en el repositorio
-   (quitandolo de `.gitignore`), que es lo recomendable para una entrega.
+4. **El indice vectorial viaja en el repositorio.** El almacenamiento del
+   contenedor es efimero y la aplicacion se duerme a las 12 horas de
+   inactividad, asi que si el indice se construyera alli habria que rehacerlo
+   en cada despertar. Versionado, la aplicacion desplegada nace funcionando.
+   Queda atado al modelo de embeddings con el que se construyo
+   (`gemini-embedding-2`): si se cambia `EMBEDDINGS_MODEL`, hay que rehacerlo
+   con `python -m rag.ingest --reset` y volver a commitearlo.
 
 ### Por que `pysqlite3-binary`
 
